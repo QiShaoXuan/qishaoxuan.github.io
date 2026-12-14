@@ -16,7 +16,10 @@ test('all resume sections, lines, links and numeric facts survive parsing', () =
   for (const fact of source.match(/\d+(?:[.\-–]\d+)*(?:k\+|\+|%|pp|ms|KB|s)?/g) ?? []) assert.ok(parsed.includes(fact), `lost numeric fact: ${fact}`);
   const work = sections.find(section => section.title === '工作经历')!.blocks[0];
   assert.equal(work.type, 'list');
-  if (work.type === 'list') assert.equal(work.items.length, 5);
+  const employment = source.match(/^## 工作经历\r?\n([\s\S]*?)(?=^## )/m)?.[1];
+  assert.ok(employment);
+  const jobs = [...employment.matchAll(/^- (.+)$/gm)].map(match => match[1]);
+  assert.deepEqual(work.items.map(blockText), jobs);
 });
 
 test('nested ordered and unordered lists retain parent relationships and paragraphs', () => {

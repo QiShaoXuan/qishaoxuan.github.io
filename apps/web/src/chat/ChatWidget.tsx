@@ -265,7 +265,7 @@ export function ChatWidget({ open, onOpenChange, mode, onModeChange }: {
           </div>}
           {(capacityLocked || sendCapacityExceeded) && <div className="chat-capacity-warning" role="alert"><p>{capacityLocked ? '聊天记录已达到 500 KiB 容量限制，继续聊天前请清除聊天缓存。已有记录会保留，清空后无法恢复。' : '发送本条消息将达到 500 KiB 容量限制，请缩短消息或清除聊天缓存。'}</p><button type="button" onClick={() => setConfirmClear(true)}>清除聊天缓存</button></div>}
           <div className="chat-thread" ref={thread} role="log" aria-label="聊天记录" aria-live="polite" aria-relevant="additions text">
-            {messages.length === 0 && <div className="chat-welcome"><h3>从一段对话开始</h3><p>工作经历、项目实践，或是协作方式，<br />你想先了解哪一部分？</p><div className="chat-suggestions">{['聊聊你的工作经历', '介绍一个代表项目', '最近在字节跳动主要做什么？'].map((text) => <button key={text} type="button" disabled={capacityLocked} onClick={() => { void send(text); }}>{text}</button>)}</div></div>}
+            {messages.length === 0 && <div className="chat-welcome"><h3>从一段对话开始</h3><p>工作经历、项目实践，或是协作方式，<br />你想先了解哪一部分？</p><div className="chat-suggestions">{['聊聊你的工作经历', '介绍一个代表项目', '在字节跳动做过哪些项目？'].map((text) => <button key={text} type="button" disabled={capacityLocked} onClick={() => { void send(text); }}>{text}</button>)}</div></div>}
             {messages.map((turn) => <div key={turn.id} className="chat-turn">
               <div className="beautiful-message" data-role="user"><p>{turn.user}</p></div>
               {(turn.assistant || turn.status === 'interrupted' || turn.status === 'error') && <div className="beautiful-message" data-role="assistant">
