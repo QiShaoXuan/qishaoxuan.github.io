@@ -93,7 +93,6 @@ test('ByteDance context uses redacted project facts without the legacy resume pr
     assert.ok(BYTEDANCE_TEXT.includes(fact), fact);
   }
   assert.doesNotMatch(RESUME_TEXT, /^### (?:ByteDance|字节跳动-抖音电商)/m);
-  assert.ok(RESUME_TEXT.includes('2023-11 ~ 至今 - 字节跳动-抖音电商'));
   for (const employer of ['### AFFiNE', '### 京东', '### Finxos', '### 垓方']) assert.ok(RESUME_TEXT.includes(employer), employer);
   assert.doesNotMatch(prompt, /橙蕉|ECAM|1\.72|16\.7pp|27\.61%|11\.68%|62\.55%/);
   for (const rule of ['不从其他内容', '精确业务指标', '不扩大', '不能推导因果', '不能把建议说成已落地或把阶段交付说成全量完成']) {
@@ -105,6 +104,12 @@ test('ByteDance context uses redacted project facts without the legacy resume pr
   assert.match(BYTEDANCE_TEXT, /无控制双写[\s\S]*没有.*采用/);
 });
 
+
+test('model preserves the full employment history from the public resume', async () => {
+  const resume = await readFile(new URL('../../../readme.md', import.meta.url), 'utf8');
+  const employment = resume.match(/^## 工作经历\r?\n[\s\S]*?(?=^## )/m)?.[0];
+  assert.ok(employment && RESUME_TEXT.includes(employment));
+});
 
 test('published resume and model knowledge exclude the removed support experience', async () => {
   const resume = await readFile(new URL('../../../readme.md', import.meta.url), 'utf8');
